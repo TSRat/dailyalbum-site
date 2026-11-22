@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OUTPUT = Path("/tmp/dailyalbum-site-fc.zip")
 PAGE_ROOTS = ("cn", "en", "global", "privacy", "sources", "support")
-ROOT_FILES = ("index.html", "styles.css", "app-icon.png")
+ROOT_FILES = ("index.html", "styles.css", "app-icon.png", "favicon.svg", "favicon-16.png", "favicon-32.png")
 ASSET_ROOT = ROOT / "assets"
 
 
