@@ -234,8 +234,9 @@ def render(page: str, config: dict, *, international_upload: bool = True) -> str
     labels = config["nav"]
     links = ("../", "../privacy/", "../support/", "../sources/")
     current_index = PAGES.index(page) + 1
+    current_page_attribute = 'aria-current="page" '
     nav = "".join(
-        f'<a {"aria-current=\"page\" " if i == current_index else ""}href="{href}">{escape(label)}</a>'
+        f'<a {current_page_attribute if i == current_index else ""}href="{href}">{escape(label)}</a>'
         for i, (href, label) in enumerate(zip(links, labels))
     )
     alternate = config["language_href"].format(page=page)

@@ -8,24 +8,22 @@ import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
-from build_package import OUTPUT, main as build_package
+from build_package import main as build_package
 
 
 class SiteHandlerTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        build_package()
-        cls.temp = tempfile.TemporaryDirectory()
-        with ZipFile(OUTPUT) as archive:
-            archive.extractall(cls.temp.name)
-        spec = importlib.util.spec_from_file_location("fc_site_test", Path(cls.temp.name) / "index.py")
+        package = build_package()
+        cls.addClassCleanup(package.unlink, missing_ok=True)
+        extracted = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(extracted.cleanup)
+        with ZipFile(package) as archive:
+            archive.extractall(extracted.name)
+        spec = importlib.util.spec_from_file_location("fc_site_test", Path(extracted.name) / "index.py")
         cls.module = importlib.util.module_from_spec(spec)
         assert spec.loader is not None
         spec.loader.exec_module(cls.module)
-
-    @classmethod
-    def tearDownClass(cls) -> None:
-        cls.temp.cleanup()
 
     def request(self, path: str, ip: str = "114.114.114.114", *, host: str = "dailyalbumapp.com", method: str = "GET") -> dict:
         event = {

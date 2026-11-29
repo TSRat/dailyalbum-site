@@ -1,6 +1,6 @@
 # DailyAlbum 官网：函数计算部署候选
 
-此目录是现有网站的部署入口，不会自行发布站点。`build_package.py` 将当前仓库中的两个版别页面与 `index.py`、CN IP 段快照打成 `/tmp/dailyalbum-site-fc.zip`；不会把 `.git`、设计文档或个人文件装入公开函数。
+此目录是现有网站的部署入口，不会自行发布站点。`build_package.py` 将当前仓库中的两个版别页面与 `index.py`、CN IP 段快照打成 ZIP。每次运行会在系统临时目录创建一个唯一的 `dailyalbum-site-fc-*.zip`，以命令输出的路径为准；不会把 `.git`、设计文档或个人文件装入公开函数。
 
 ## 本地检查
 
